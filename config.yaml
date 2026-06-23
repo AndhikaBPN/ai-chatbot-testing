@@ -1,0 +1,46 @@
+llm:
+  provider: "maia"
+  base_url: "https://maiarouter.ai/v1"
+
+agents:
+  generator:
+    model: "Qwen3.6-27B"
+    temperature: 0.8
+    max_tokens: 1024
+  evaluator:
+    model: "Qwen3.6-27B"
+    temperature: 0.0
+    max_tokens: 2048
+
+adapter:
+  default: "ppob"  # ppob | whatsapp | rest | websocket
+
+  whatsapp:
+    bot_base_url: "http://localhost:3141"   # override via BOT_BASE_URL env
+    test_wa_number: ""                      # set TEST_WA_NUMBER in .env
+    mock_wa_port: 9876                      # local port to capture bot's outgoing WA messages
+    reply_timeout_seconds: 15              # max wait for bot async reply
+
+  rest:
+    base_url: "http://localhost:8000"
+    send_endpoint: "/chat"
+    timeout: 30
+    headers:
+      Content-Type: "application/json"
+
+  websocket:
+    url: "ws://localhost:8001/ws"
+    timeout: 30
+
+  ppob:
+    ppob_repo_path: "${PPOB_REPO_PATH}"
+    test_wa_number: "${TEST_WA_NUMBER}"
+    llm_model: "Qwen3.6-27B"
+
+conversation:
+  max_turns: 10
+  turn_delay_seconds: 1.0
+
+langfuse:
+  enabled: true
+  host: ""  # override .env LANGFUSE_BASE_URL if needed
