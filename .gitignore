@@ -32,3 +32,9 @@ results/*.docx
 
 # Logs
 *.log
+
+# Internal docs (local only)
+CLAUDE.md
+langfuse-guide.md
+lead_project_readme.md
+setupPromt.md
